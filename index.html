@@ -1,0 +1,600 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuishinbo | SeaCrunch</title>
+
+<style>
+:root {
+  --brown: #302912;
+  --gold: #d8b34f;
+  --cream: #faf7e9;
+  --light: #eee7ce;
+  --white: #fffdf6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--cream);
+  color: var(--brown);
+  line-height: 1.7;
+}
+
+header {
+  background: var(--brown);
+  color: white;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: var(--gold);
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 18px;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.hero {
+  min-height: 580px;
+  padding: 60px 8%;
+  background: linear-gradient(120deg, #302912, #59451b);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.hero-content {
+  flex: 1;
+  min-width: 260px;
+}
+
+.hero h1 {
+  font-size: clamp(45px, 7vw, 75px);
+  color: var(--gold);
+  line-height: 1.1;
+}
+
+.hero p {
+  margin: 20px 0 30px;
+  font-size: 18px;
+}
+
+.hero img {
+  width: min(100%, 380px);
+  border-radius: 10px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--brown);
+  padding: 13px 25px;
+  border-radius: 5px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: #f3d982;
+}
+
+section {
+  padding: 75px 8%;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.heading h2 {
+  font-size: 35px;
+  color: #493a18;
+}
+
+.heading p {
+  color: #71684f;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: center;
+}
+
+.about-text p {
+  color: #655c45;
+}
+
+.about-box {
+  background: var(--light);
+  padding: 30px;
+  border-left: 5px solid var(--gold);
+  border-radius: 5px;
+}
+
+.product {
+  background: var(--light);
+}
+
+.product-card {
+  max-width: 900px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.product-image {
+  background: var(--brown);
+  display: grid;
+  place-items: center;
+  padding: 30px;
+}
+
+.product-image img {
+  width: min(100%, 300px);
+  border-radius: 8px;
+}
+
+.product-info {
+  padding: 35px;
+}
+
+.product-info h3 {
+  font-size: 30px;
+}
+
+.price {
+  font-size: 30px;
+  font-weight: bold;
+  color: #96701d;
+  margin: 15px 0;
+}
+
+.product-info ul {
+  padding-left: 20px;
+  margin: 15px 0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--white);
+  padding: 25px;
+  text-align: center;
+  border: 1px solid #e5dcc0;
+  border-radius: 10px;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card .icon {
+  font-size: 45px;
+}
+
+.card h3 {
+  margin: 10px 0;
+}
+
+.card p {
+  color: #71684f;
+}
+
+.preparation {
+  background: var(--white);
+  padding: 30px;
+  border-radius: 10px;
+  margin-top: 30px;
+}
+
+.preparation p {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee7ce;
+}
+
+.marketing {
+  background: var(--brown);
+  color: white;
+}
+
+.marketing .heading h2 {
+  color: var(--gold);
+}
+
+.marketing .heading p {
+  color: #eee7ce;
+}
+
+.marketing .card {
+  background: #493a18;
+  border-color: #66542b;
+}
+
+.marketing .card h3 {
+  color: var(--gold);
+}
+
+.marketing .card p {
+  color: white;
+}
+
+.goals {
+  background: var(--light);
+}
+
+.goals-list {
+  max-width: 800px;
+  margin: auto;
+}
+
+.goals-list p {
+  background: var(--white);
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 5px;
+}
+
+.banner {
+  text-align: center;
+  background: linear-gradient(120deg, #e8d7a5, #f8f1d9);
+}
+
+.banner h2 {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.banner p {
+  margin-bottom: 25px;
+}
+
+footer {
+  background: #211c0d;
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+}
+
+footer strong {
+  color: var(--gold);
+  letter-spacing: 3px;
+}
+
+@media(max-width: 750px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  nav {
+    text-align: center;
+  }
+
+  nav a {
+    margin: 5px;
+  }
+
+  .hero {
+    text-align: center;
+    justify-content: center;
+  }
+
+  .hero img {
+    width: 260px;
+  }
+
+  .about,
+  .product-card {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">KUISHINBO</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#product">Product</a>
+    <a href="#ingredients">Ingredients</a>
+    <a href="#marketing">Marketing</a>
+  </nav>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+
+  <div class="hero-content">
+    <h1>SEACRUNCH</h1>
+
+    <h2>SPICY CHICHARONG TAHONG</h2>
+
+    <p>
+      Where the tahong meets the crunch!
+      Discover a new kind of crispy seafood
+      snack inspired by the familiar Filipino
+      favorite, chicharon.
+    </p>
+
+    <a href="#product" class="btn">
+      Discover Our Product
+    </a>
+  </div>
+
+  <img src="data:image/webp;base64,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" alt="Kuishinbo SeaCrunch logo">
+
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+
+  <div class="heading">
+    <h2>About SeaCrunch</h2>
+    <p>Our product story and purpose</p>
+  </div>
+
+  <div class="about">
+
+    <div class="about-text">
+      <h2>A New Kind of Chicharon</h2>
+
+      <p>
+        Chicharong Tahong is an innovation of
+        the chicharong baboy that many people
+        are familiar with.
+      </p>
+
+      <br>
+
+      <p>
+        Using mussels as its main ingredient,
+        SeaCrunch introduces a new kind of
+        crispy seafood snack.
+      </p>
+
+      <br>
+
+      <p>
+        This product is part of the San Rafael
+        Technological and Vocational High School
+        One School One Product project.
+      </p>
+    </div>
+
+    <div class="about-box">
+      <h2>Our Objectives</h2>
+      <p>✔ Maintain cash flow.</p>
+      <p>✔ Serve and stay profitable.</p>
+      <p>✔ Offer high-quality, low-priced products.</p>
+      <p>✔ Attract and retain customers.</p>
+      <p>✔ Develop a memorable brand and product.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PRODUCT -->
+<section class="product" id="product">
+
+  <div class="heading">
+    <h2>Our Featured Product</h2>
+    <p>Discover the taste and crunch of SeaCrunch.</p>
+  </div>
+
+  <div class="product-card">
+
+    <div class="product-image">
+      <img src="data:image/webp;base64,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" alt="Kuishinbo SeaCrunch logo">
+    </div>
+
+    <div class="product-info">
+      <h3>SeaCrunch Spicy</h3>
+      <p>Chicharong Tahong</p>
+
+      <div class="price">₱30.00</div>
+      <p>50 grams per pack</p>
+
+      <ul>
+        <li>Mussels</li>
+        <li>Ground pepper</li>
+        <li>Salt</li>
+        <li>Cornstarch</li>
+        <li>Cooking oil</li>
+        <li>Chili powder</li>
+      </ul>
+
+      <p><b>Packaging:</b> Silver zip-lock pouch</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- INGREDIENTS -->
+<section id="ingredients">
+
+  <div class="heading">
+    <h2>What Makes SeaCrunch Special?</h2>
+    <p>Our ingredients and preparation process.</p>
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="icon">🐚</div>
+      <h3>Mussels</h3>
+      <p>The main ingredient of our seafood snack.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🌽</div>
+      <h3>Cornstarch</h3>
+      <p>Used to coat the mussel meat.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🧂</div>
+      <h3>Salt & Pepper</h3>
+      <p>Added to give the product its savory taste.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🌶️</div>
+      <h3>Chili Powder</h3>
+      <p>Gives SeaCrunch its spicy flavor.</p>
+    </div>
+
+  </div>
+
+  <div class="preparation">
+    <h2>Preparation Overview</h2>
+
+    <p>01. Clean and cook the mussels until their shells open.</p>
+    <p>02. Remove the mussel meat and drain excess water.</p>
+    <p>03. Coat the mussels with cornstarch, salt, and pepper.</p>
+    <p>04. Fry until crispy and drain excess oil.</p>
+    <p>05. Add chili powder for the spicy version and pack the product.</p>
+  </div>
+
+  <p style="text-align:center;margin-top:20px;font-size:13px">
+    Allergen information: Contains mussels (shellfish).
+    People with shellfish allergies should avoid this product.
+  </p>
+
+</section>
+
+<!-- MARKETING PLAN -->
+<section class="marketing" id="marketing">
+
+  <div class="heading">
+    <h2>Our Marketing Plan</h2>
+    <p>Bringing SeaCrunch closer to our customers.</p>
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="icon">📱</div>
+      <h3>Online Selling</h3>
+      <p>
+        We plan to promote and sell our product
+        through our Facebook page.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">📍</div>
+      <h3>Local Market</h3>
+      <p>
+        We aim to introduce SeaCrunch to
+        customers in Navotas City.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🏪</div>
+      <h3>Future Physical Store</h3>
+      <p>
+        Our future plan is to launch our
+        first physical store in Navotas City.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- OBJECTIVES -->
+<section class="goals">
+
+  <div class="heading">
+    <h2>Our Business Objectives</h2>
+    <p>What we want to achieve through SeaCrunch.</p>
+  </div>
+
+  <div class="goals-list">
+    <p>✔ Maintain a stable cash flow.</p>
+    <p>✔ Serve customers while remaining profitable.</p>
+    <p>✔ Provide high-quality products at affordable prices.</p>
+    <p>✔ Attract and retain customers.</p>
+    <p>✔ Develop a memorable brand and product.</p>
+  </div>
+
+</section>
+
+<!-- PROMOTION -->
+<section class="banner">
+
+  <h2>CRUNCH INTO THE TASTE OF THE SEA!</h2>
+
+  <p>
+    Experience the spicy and crispy taste
+    of SeaCrunch Chicharong Tahong.
+    <br>
+    A new kind of crisp from Kuishinbo!
+  </p>
+
+  <a href="#home" class="btn">
+    Back to Top
+  </a>
+
+</section>
+
+<footer>
+  <strong>KUISHINBO • SEACRUNCH</strong>
+
+  <p>Spicy Chicharong Tahong</p>
+
+  <p>
+    San Rafael Technological and Vocational High School
+    <br>
+    One School One Product Project
+  </p>
+
+  <p>© 2026 SeaCrunch. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
